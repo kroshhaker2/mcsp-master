@@ -6,7 +6,7 @@ export default {
     insertPragma: false,
     jsxSingleQuote: false,
     plugins: [],
-    printWidth: 80,
+    printWidth: 90,
     proseWrap: 'always',
     quoteProps: 'as-needed',
     requirePragma: false,

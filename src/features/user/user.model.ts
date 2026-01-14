@@ -3,37 +3,24 @@ import type { Prisma, User } from '~/generated/prisma/index.js';
 
 /* CREATE */
 
-export async function saveUserToDatabase(
-    user: Prisma.UserCreateInput,
-) {
+export async function createUser(user: Prisma.UserCreateInput) {
     return prisma.user.create({ data: user });
 }
 
 /* READ */
 
-export async function retrieveUserFromDatabaseById(
-    id: User['id'],
-) {
+export async function getUserById(id: User['id']) {
     return prisma.user.findUnique({ where: { id } });
 }
 
-export async function retrieveUserFromDatabaseByEmail(
-    email: User['email'],
-) {
+export async function getUserByEmail(email: User['email']) {
     return prisma.user.findUnique({ where: { email } });
 }
 
-export async function retrieveUserFromDatabaseByUsername(
-    username: User['username'],
-) {
-    return prisma.user.findUnique({ where: { username } });
-}
-
-export async function retrieveManyUserFromDatabase(
-    {
-        page = 1,
-        pageSize = 10,
-    }: {
+export async function getUsers({
+    page = 1,
+    pageSize = 10,
+}: {
     page?: number;
     pageSize?: number;
 }) {
@@ -47,11 +34,10 @@ export async function retrieveManyUserFromDatabase(
 
 /* UPDATE */
 
-export async function updateUserInDatabaseById(
-    {
-        id,
-        data,
-    }: {
+export async function updateUserById({
+    id,
+    data,
+}: {
     id: User['id'];
     data: Prisma.UserUpdateInput;
 }) {
@@ -60,6 +46,6 @@ export async function updateUserInDatabaseById(
 
 /* DELETE */
 
-export async function deleteUserFromDatabaseById(id: User['id']) {
+export async function deleteUserById(id: User['id']) {
     return prisma.user.delete({ where: { id } });
 }

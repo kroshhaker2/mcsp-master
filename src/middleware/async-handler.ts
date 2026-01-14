@@ -10,21 +10,21 @@ export function asyncHandler<
     LocalsObject extends Record<string, unknown> = Record<string, unknown>,
 >(
     function_: (
-        request: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
-        response: Response<ResponseBody, LocalsObject>,
+        req: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
+        res: Response<ResponseBody, LocalsObject>,
     ) => Promise<void>,
 ): (
-    request: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
-    response: Response<ResponseBody, LocalsObject>,
+    req: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
+    res: Response<ResponseBody, LocalsObject>,
     next: NextFunction,
 ) => Promise<void> {
     return async function (
-        request: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
-        response: Response<ResponseBody, LocalsObject>,
+        req: Request<P, ResponseBody, RequestBody, RequestQuery, LocalsObject>,
+        res: Response<ResponseBody, LocalsObject>,
         next: NextFunction,
     ): Promise<void> {
         try {
-            await function_(request, response);
+            await function_(req, res);
         } catch (error) {
             next(error);
         }

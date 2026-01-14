@@ -1,6 +1,8 @@
-import cookieParser from "cookie-parser";
+import cookieParser from 'cookie-parser';
 import type { Express } from 'express';
 import express from 'express';
+
+import { errorHandler } from '~/middleware/error-handler';
 
 import { apiV1Router } from './routes.js';
 
@@ -12,6 +14,8 @@ export function buildApp(): Express {
     app.use(cookieParser());
 
     app.use('/api/v1', apiV1Router);
+
+    app.use(errorHandler);
 
     return app;
 }
